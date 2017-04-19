@@ -43,4 +43,8 @@ results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.
 to get the exact fit results for any point you need to run (e.g. for cwww=10)   
 `combine workspace_simfit.root -M MaxLikelihoodFit --expectSignal=1 --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=10,ccw=0,cb=0 --minimizerStrategy 2 --redefineSignalPOIs cwww --saveNormalizations --saveWithUncertainties --skipBOnlyFit -n Example`  
 the output is saved in mlfitExample.root containg a RooFitResult `fit_s` with all final parameter values as well as a RooArgSet `norm_fit_s` with the final normalizations.  
-To plot the results you can use `check_combine_results`, which plots the mj and mlvj spectrum in all three regions. If one aTGC-parameter is non-zero you have to add e.g. `-P cwww:10`. The muon channel can be plotted using `-c mu`.
+To plot the results you can use  
+`check_combine_results -n Example -c mu -P cwww:10`  
+which plots the mj and mlvj spectrum in all three regions while setting cwww to 10.  
+If you want to get the background-only fit you have to freeze all aTGC-parameters and set a different POI, e.g.  
+`combine workspace_simfit.root -M MaxLikelihoodFit --expectSignal=1 --freezeNuisances cwww,ccw,cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --minimizerStrategy 2 --redefineSignalPOIs normvar_WJets_el --saveNormalizations --saveWithUncertainties --skipBOnlyFit -n BkgOnly`
