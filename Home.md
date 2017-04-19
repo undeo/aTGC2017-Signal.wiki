@@ -40,6 +40,9 @@ where
 * `-n` is added to the output name  
 
 results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.  
+example for 2dimensional limits:  
+`combine workspace_simfit.root -M MultiDimFit --floatOtherPOIs=0 --algo=grid --expectSignal=1 --points=1000 --redefineSignalPOIs cwww,ccw -P cwww -P ccw --freezeNuisances cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --setPhysicsModelParameterRange cwww=-10,10:ccw=-20,20 --minimizerStrategy=2 -n Example`  
+
 to get the exact fit results for any point you need to run (e.g. for cwww=10)   
 `combine workspace_simfit.root -M MaxLikelihoodFit --expectSignal=1 --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=10,ccw=0,cb=0 --minimizerStrategy 2 --redefineSignalPOIs cwww --saveNormalizations --saveWithUncertainties --skipBOnlyFit -n Example`  
 the output is saved in mlfitExample.root containg a RooFitResult `fit_s` with all final parameter values as well as a RooArgSet `norm_fit_s` with the final normalizations.  
