@@ -15,5 +15,5 @@ possible Options:
 *`--savep` save the plots  
 *`-b` run in batch mode  
 *`--noatgcint` set atgc-interference terms to zero  
-*`--printatgc` print the coefficients of the signal model  
-*`--atgc` using different parametrization (lagrangian approach instead of EFT)
+* `--printatgc` print the coefficients of the signal model  
+* `--atgc` using different parametrization (lagrangian approach instead of EFT)
