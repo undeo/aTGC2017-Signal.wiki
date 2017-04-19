@@ -25,7 +25,8 @@ where
 * `-P` name of the used model  
 * `--PO channels=` names of the channels  
 * `--PO poi=` names of the paramters of interest  
-* `--PO range_=` set paramter range (does't work atm but has to be added to avoid error message)
+* `--PO range_=` set paramter range (does't work atm but has to be added to avoid error message)  
+
 this creates the final workspace called `workspace_simfit.root`. To inspect this workspace in ROOT you have to load `.../CMSSW_7_1_5/lib/slc6_amd64_gcc481/libHiggsAnalysisCombinedLimit.so`.
 
 you can now run combine with (e.g. for 1d limits on cwww)  
