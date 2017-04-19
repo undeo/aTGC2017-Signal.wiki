@@ -30,10 +30,13 @@ where
 this creates the final workspace called `workspace_simfit.root`. To inspect this workspace in ROOT you have to load `.../CMSSW_7_1_5/lib/slc6_amd64_gcc481/libHiggsAnalysisCombinedLimit.so`.
 
 you can now run combine with (e.g. for 1d limits on cwww)  
-`combine workspace_simfit.root -M MultiDimFit --floatOtherPOIs=0 --algo=grid --expectSignal=1 --points=1000 --redefineSignalPOIs cwww -P cwww --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --setPhysicsModelParameterRange cwww=-10,10 --minimizerStrategy=2`  
+`combine workspace_simfit.root -M MultiDimFit --floatOtherPOIs=0 --algo=grid --expectSignal=1 --points=1000 --redefineSignalPOIs cwww -P cwww --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --setPhysicsModelParameterRange cwww=-10,10 --minimizerStrategy=2 -n Example`  
 where  
 * `--points` is the number of scanned parameter values  
 * `--redefineSignalPOIs cwww -P cwww` defines the paramter(s) of interest  
 * `--freezeNuisances ccw,cb` fixes the other paramters  
 * `--setPhysicsModelParameters cwww=0,ccw=0,cb=0` sets the initial parameter values  
-* `--setPhysicsModelParameterRange cwww=-10,10` sets the parameter range to be scanned
+* `--setPhysicsModelParameterRange cwww=-10,10` sets the parameter range to be scanned  
+* `-n` is added to the output name  
+
+results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.
