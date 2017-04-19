@@ -1,6 +1,6 @@
 SIGNAL ESTIMATION  
 
-This script creates the complete signal model and creates a workspace per channel containing everything needed for the limit extraction.
+This script creates the complete signal model and creates a datacard and a workspace per channel containing everything needed for the limit extraction.
 
 use CMSSW_7_1_5
 
@@ -16,4 +16,7 @@ possible Options:
 * `-b` run in batch mode  
 * `--noatgcint` set atgc-interference terms to zero  
 * `--printatgc` print the coefficients of the signal model  
-* `--atgc` using different parametrization (lagrangian approach instead of EFT)
+* `--atgc` using different parametrization (lagrangian approach instead of EFT)  
+
+the workspaces for the different channels can now be combined with  
+`text2workspace.py aC_WWWZ_simfit.txt -o workspace_simfit.root -P CombinedEWKAnalysis.CommonTools.ACModel:par1par2par3_TF3_shape_Model --PO channels=WWWZ_sig_el,WWWZ_sig_mu,WWWZ_sb_lo_el,WWWZ_sb_lo_mu,WWWZ_sb_hi_el,WWWZ_sb_hi_mu --PO poi=cwww,ccw,cb`
