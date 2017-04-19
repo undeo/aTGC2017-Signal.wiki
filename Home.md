@@ -19,4 +19,14 @@ possible Options:
 * `--atgc` using different parametrization (lagrangian approach instead of EFT)  
 
 the workspaces for the different channels can now be combined with  
-`text2workspace.py aC_WWWZ_simfit.txt -o workspace_simfit.root -P CombinedEWKAnalysis.CommonTools.ACModel:par1par2par3_TF3_shape_Model --PO channels=WWWZ_sig_el,WWWZ_sig_mu,WWWZ_sb_lo_el,WWWZ_sb_lo_mu,WWWZ_sb_hi_el,WWWZ_sb_hi_mu --PO poi=cwww,ccw,cb --PO range_cwww=-20,20 --PO range_ccw=-30,30 --PO range_cb=-75,75`
+`text2workspace.py aC_WWWZ_simfit.txt -o workspace_simfit.root -P CombinedEWKAnalysis.CommonTools.ACModel:par1par2par3_TF3_shape_Model --PO channels=WWWZ_sig_el,WWWZ_sig_mu,WWWZ_sb_lo_el,WWWZ_sb_lo_mu,WWWZ_sb_hi_el,WWWZ_sb_hi_mu --PO poi=cwww,ccw,cb --PO range_cwww=-20,20 --PO range_ccw=-30,30 --PO range_cb=-75,75`  
+which creates the final workspace called `workspace_simfit.root`. To inspect this workspace in ROOT you have to load `.../CMSSW_7_1_5/lib/slc6_amd64_gcc481/libHiggsAnalysisCombinedLimit.so`.
+
+you can now run combine with (1d limits on cwww) 
+`combine workspace_simfit.root -M MultiDimFit --floatOtherPOIs=0 --algo=grid --expectSignal=1 --points=1000 --redefineSignalPOIs cwww -P cwww --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --setPhysicsModelParameterRange cwww=-10,10 --minimizerStrategy=2`  
+where  
+* `--points` is the number of scanned parameter values  
+* `--redefineSignalPOIs cwww -P cwww` defines the paramter(s) of interest  
+* `--freezeNuisances ccw,cb` fixes the other paramters  
+* `--setPhysicsModelParameters cwww=0,ccw=0,cb=0` sets the initial parameter values  
+* `--setPhysicsModelParameterRange cwww=-10,10` sets the parameter range to be scanned
