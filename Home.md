@@ -8,7 +8,7 @@ clone the repository with
 `git clone https://github.com/undeo/aTGC2017-Signal.git`  
 run the script with  
 `python make_PDF_input_oneCat.py -n`  
-possible Options:  
+possible options:  
 * `-n` read the input-trees and create RooDataHists(-> faster access); needed at the first run or when the input-trees are changed  
 * `-c {channel}` only run for {channel} (el or mu)  
 * `-p` make plots  
