@@ -39,4 +39,6 @@ where
 * `--setPhysicsModelParameterRange cwww=-10,10` sets the parameter range to be scanned  
 * `-n` is added to the output name  
 
-results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.
+results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.  
+to get the exact fit results for any point you need to run (e.g. for cwww=10)   
+`combine workspace_simfit.root -M MaxLikelihoodFit --expectSignal=1 --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=12,ccw=0,cb=0 --minimizerStrategy 2 --redefineSignalPOIs cwww --saveNormalizations --saveWithUncertainties --skipBOnlyFit -n Example`
