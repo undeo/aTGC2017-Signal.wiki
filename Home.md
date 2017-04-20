@@ -46,7 +46,7 @@ to get 2dimensional limits run e.g.:
 
 to get the exact fit results for any point you need to run (e.g. for cwww=10)   
 `combine workspace_simfit.root -M MaxLikelihoodFit --expectSignal=1 --freezeNuisances ccw,cb --setPhysicsModelParameters cwww=10,ccw=0,cb=0 --minimizerStrategy 2 --redefineSignalPOIs cwww --saveNormalizations --saveWithUncertainties --skipBOnlyFit -n Example`  
-the output is saved in mlfitExample.root containg a RooFitResult `fit_s` with all final parameter values as well as a RooArgSet `norm_fit_s` with the final normalizations.  
+the output is saved in `mlfitExample.root` containing a RooFitResult `fit_s` with all final parameter values as well as a RooArgSet `norm_fit_s` with the final normalizations.  
 To plot the results you can use  
 `check_combine_results -n Example -c mu -P cwww:10`  
 which plots the mj and mlvj spectrum in all three regions while setting cwww to 10.  
