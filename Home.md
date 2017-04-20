@@ -39,8 +39,9 @@ where
 * `--setPhysicsModelParameterRange cwww=-10,10` sets the parameter range to be scanned  
 * `-n` is added to the output name  
 
-results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`.  
-example for 2dimensional limits:  
+results are saved in `higgsCombineTestExample.MultiDimFit.mH120.root`. To get 68% and 95% C.L. limits run e.g.  
+`python buil1DInterval.py -10 10 higgsCombineExample.MultiDimFit.mH120.root`  
+to get 2dimensional limits run e.g.:  
 `combine workspace_simfit.root -M MultiDimFit --floatOtherPOIs=0 --algo=grid --expectSignal=1 --points=1000 --redefineSignalPOIs cwww,ccw -P cwww -P ccw --freezeNuisances cb --setPhysicsModelParameters cwww=0,ccw=0,cb=0 --setPhysicsModelParameterRange cwww=-10,10:ccw=-20,20 --minimizerStrategy=2 -n Example`  
 
 to get the exact fit results for any point you need to run (e.g. for cwww=10)   
