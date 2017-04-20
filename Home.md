@@ -1,6 +1,6 @@
 SIGNAL ESTIMATION  
 
-This script creates the complete signal model and creates a datacard and a workspace per channel containing everything needed for the limit extraction.
+This script creates the complete signal model and creates a datacard and a workspace per channel containing everything needed for the limit extraction.  All input files are here: `/afs/cern.ch/work/c/crenner/public/InputRootFiles/Signal`.  
 
 use CMSSW_7_1_5
 
